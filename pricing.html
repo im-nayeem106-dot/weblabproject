@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্ল্যানসমূহ — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/public.css" />
+</head>
+<body>
+  <header class="public-header">
+    <div class="public-container public-header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">প্রস্তুতি</span>
+          <span class="brand-sub">শিখি। বুঝি। এগিয়ে যাই।</span>
+        </span>
+      </a>
+      <nav class="public-nav">
+        <a href="index.html#learn">আমাদের বিষয়</a>
+        <a href="discussion.html">গ্রুপ ডিসকাশন</a>
+        <a href="books.html">ওয়ান শট বই</a>
+        <a href="pricing.html" class="active">প্ল্যানসমূহ</a>
+      </nav>
+      <div class="public-actions">
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="থিম পরিবর্তন"></button>
+        <a href="dashboard.html" class="header-login-link">ড্যাশবোর্ড</a>
+        <a href="login.html" class="btn btn-primary btn-sm">ফ্রি শুরু করুন</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-section">
+    <div class="public-container">
+      <div style="text-align:center;max-width:680px;margin:0 auto;">
+        <span class="eyebrow">স্বচ্ছ ও সহজ প্ল্যান · bKash / Nagad ম্যানুয়াল ভেরিফিকেশন</span>
+        <h1 class="section-title" style="margin-top:10px;">প্রস্তুতির পথটা বেছে নিন।</h1>
+        <p class="muted" style="margin-top:10px;">কোনো অটো-চার্জ বা কার্ডের ঝামেলা নেই। Free দিয়ে শুরু করুন এবং প্রয়োজনে bKash/Nagad TrxID দিয়ে Standard বা Premium চালু করুন।</p>
+
+        <div class="tabs" style="margin-top:24px;">
+          <button type="button" class="tab-btn active" data-billing-cycle="monthly">মাসিক প্ল্যান</button>
+          <button type="button" class="tab-btn" data-billing-cycle="annual">বার্ষিক প্ল্যান (২ মাস ফ্রি)</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free -->
+        <article class="pricing-card">
+          <div>
+            <span class="pill pill-muted">শুরুর জন্য</span>
+            <h2 style="margin-top:12px;">ফ্রি (Free)</h2>
+            <p class="muted" style="font-size:0.9rem;margin-top:4px;">নিয়মিত পাঠ ও বেসিক MCQ অনুশীলনের জন্য।</p>
+            <div style="margin-top:20px;display:flex;align-items:baseline;gap:6px;">
+              <span class="price-amount">৳০</span>
+              <span class="muted">/ চিরকাল ফ্রি</span>
+            </div>
+            <ul class="check-list" style="margin-top:20px;">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> নির্বাচিত অধ্যায়ের টেক্সট পাঠ</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> দিনে ২টি সময়বদ্ধ MCQ কুইজ</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ১টি স্টাডি গ্রুপে যুক্ত হওয়া (৩–৪ জন)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> বেসিক অগ্রগতি ড্যাশবোর্ড</li>
+            </ul>
+          </div>
+          <a href="login.html" class="btn btn-secondary" style="width:100%;">ফ্রি শুরু করুন</a>
+        </article>
+
+        <!-- Standard -->
+        <article class="pricing-card featured">
+          <div>
+            <span class="pill">সবচেয়ে জনপ্রিয়</span>
+            <h2 style="margin-top:12px;">স্ট্যান্ডার্ড (Standard)</h2>
+            <p class="muted" style="font-size:0.9rem;margin-top:4px;">পূর্ণাঙ্গ অধ্যায়, PDF ও নিয়মিত মডেল টেস্টের জন্য।</p>
+            <div style="margin-top:20px;display:flex;align-items:baseline;gap:6px;">
+              <span class="price-amount" data-price-monthly="৳১৯৯" data-price-annual="৳১,৯৯০">৳১৯৯</span>
+              <span class="muted" data-period-label>/ মাস</span>
+            </div>
+            <ul class="check-list" style="margin-top:20px;">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> সকল বিষয় ও অধ্যায়ের টেক্সট + PDF পাঠ</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> আনলিমিটেড সময়বদ্ধ MCQ ও ব্যাখ্যা</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ৩টি স্টাডি গ্রুপ (ছবি, ভিডিও ও PDF শেয়ার)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> আনলিমিটেড বুকমার্ক ও পরীক্ষার ইতিহাস</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" data-select-plan="Standard (মাসিক)">bKash / Nagad দিয়ে চালু করুন</button>
+        </article>
+
+        <!-- Premium -->
+        <article class="pricing-card">
+          <div>
+            <span class="pill pill-purple">সম্পূর্ণ প্রস্তুতি</span>
+            <h2 style="margin-top:12px;">প্রিমিয়াম (Premium)</h2>
+            <p class="muted" style="font-size:0.9rem;margin-top:4px;">বোর্ড ও ভর্তি পরীক্ষার সর্বোচ্চ প্রস্তুতির জন্য।</p>
+            <div style="margin-top:20px;display:flex;align-items:baseline;gap:6px;">
+              <span class="price-amount" data-price-monthly="৳২৯৯" data-price-annual="৳২,৯৯০">৳২৯৯</span>
+              <span class="muted" data-period-label>/ মাস</span>
+            </div>
+            <ul class="check-list" style="margin-top:20px;">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Standard প্ল্যানের সকল সুবিধা</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> সকল ওয়ান শট রিভিশন বই (PDF ডাউনলোড)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> আনলিমিটেড গ্রুপ ডিসকাশন রুম ও মিডিয়া স্টোরেজ</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> অগ্রাধিকারমূলক ম্যানুয়াল সাপোর্ট ও রিনিউয়াল</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-soft" style="width:100%;" data-select-plan="Premium (মাসিক)">bKash / Nagad দিয়ে চালু করুন</button>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <div style="margin-top:64px;">
+        <h2 style="text-align:center;margin-bottom:24px;">এক নজরে সুবিধাগুলো</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>সুবিধাসমূহ</th>
+                <th>ফ্রি (Free)</th>
+                <th>স্ট্যান্ডার্ড (Standard)</th>
+                <th>প্রিমিয়াম (Premium)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>অধ্যায়ভিত্তিক টেক্সট ও PDF পাঠ</td>
+                <td>সীমিত নমুনা</td>
+                <td>সকল অধ্যায়</td>
+                <td>সকল অধ্যায় + ডাউনলোড</td>
+              </tr>
+              <tr>
+                <td>সময়বদ্ধ MCQ ও তাৎক্ষণিক ব্যাখ্যা</td>
+                <td>দিনে ২টি</td>
+                <td>আনলিমিটেড</td>
+                <td>আনলিমিটেড + বোর্ড স্পেশাল</td>
+              </tr>
+              <tr>
+                <td>৩–৪ জনের গ্রুপ ডিসকাশন (ছবি/ভিডিও)</td>
+                <td>১টি রুম</td>
+                <td>৩টি রুম</td>
+                <td>আনলিমিটেড রুম</td>
+              </tr>
+              <tr>
+                <td>ওয়ান শট রিভিশন বই</td>
+                <td>প্রিভিউ</td>
+                <td>অনলাইন পাঠ</td>
+                <td>সম্পূর্ণ PDF অ্যাক্সেস</td>
+              </tr>
+              <tr>
+                <td>অ্যাক্টিভেশন পদ্ধতি</td>
+                <td>তাৎক্ষণিক</td>
+                <td>অ্যাডমিন bKash/Nagad যাচাই</td>
+                <td>অ্যাডমিন bKash/Nagad যাচাই</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- bKash / Nagad Verification Request Modal -->
+  <div class="modal-backdrop" id="planPaymentModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>bKash / Nagad ম্যানুয়াল অ্যাক্টিভেশন</h3>
+          <p class="muted" style="font-size:0.86rem;">সেন্ড মানি করার পর আপনার TrxID জমা দিন—অ্যাডমিন যাচাই করে প্ল্যান চালু করবেন।</p>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <div class="callout-box" style="margin-top:0;">
+        <strong>মার্চেন্ট / পার্সোনাল নম্বর:</strong> <code>01700-112233</code> (bKash / Nagad Send Money)<br/>
+        <span class="muted" style="font-size:0.84rem;">রিকোয়েস্ট জমা দিলে তা সরাসরি <a href="admin.html" class="text-primary" style="text-decoration:underline;">অ্যাডমিন প্যানেলে</a> দেখা যাবে।</span>
+      </div>
+      <form id="planPaymentForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label class="form-label" for="selectedPlanLabel">নির্বাচিত প্ল্যান</label>
+          <input class="input" id="selectedPlanLabel" readonly />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="payMethod">পেমেন্ট মাধ্যম</label>
+          <select class="select" id="payMethod">
+            <option value="bKash">bKash (বিকাশ)</option>
+            <option value="Nagad">Nagad (নগদ)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="payPhone">প্রেরকের মোবাইল নম্বর</label>
+          <input class="input" id="payPhone" placeholder="যেমন: 01712-345678" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="payTrxId">Transaction ID (TrxID)</label>
+          <input class="input" id="payTrxId" placeholder="যেমন: BKS8K92LMN" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:6px;">ভেরিফিকেশন রিকোয়েস্ট জমা দিন</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="public-footer">
+    <div class="public-container footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+      <span>© ২০২৬ প্রস্তুতি (Prostuti) · সর্বস্বত্ব সংরক্ষিত</span>
+      <div style="display:flex;gap:18px;">
+        <a href="index.html">হোম</a>
+        <a href="privacy.html">গোপনীয়তা</a>
+        <a href="terms.html">শর্তাবলি</a>
+        <a href="admin.html">অ্যাডমিন প্যানেল</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সময়বদ্ধ MCQ পরীক্ষা — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content">
+        <div class="panel-header" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow">সময়বদ্ধ মূল্যায়ন ও ব্যাখ্যা</span>
+            <h1 class="page-title" style="margin-top:4px;">MCQ পরীক্ষা ও মডেল টেস্ট</h1>
+          </div>
+          <div class="tabs" id="examTopTabs">
+            <button type="button" class="tab-btn active" data-exam-tab="setup">নতুন পরীক্ষা</button>
+            <button type="button" class="tab-btn" data-exam-tab="history">পরীক্ষার ইতিহাস</button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: Exam Setup / Configurator -->
+        <section id="examSetupView">
+          <div class="exam-grid">
+            <div class="panel">
+              <h3>নিজের পরীক্ষা সাজিয়ে নিন</h3>
+              <p class="muted" style="font-size:0.88rem;margin-top:4px;">বিষয়, প্রশ্ন সংখ্যা ও মোড নির্বাচন করে এখনই সময়বদ্ধ MCQ শুরু করুন।</p>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px;">
+                <div class="form-group">
+                  <label class="form-label" for="examSubjectSelect">বিষয় নির্বাচন</label>
+                  <select class="select" id="examSubjectSelect">
+                    <option value="all">সকল বিষয় (মিশ্র মডেল টেস্ট)</option>
+                    <option value="ict">তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</option>
+                    <option value="bangla">বাংলা ১ম ও ২য় পত্র</option>
+                    <option value="english">ইংরেজি (English)</option>
+                    <option value="physics">পদার্থবিজ্ঞান ১ম পত্র</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="examCountSelect">প্রশ্ন সংখ্যা ও সময়</label>
+                  <select class="select" id="examCountSelect">
+                    <option value="5">৫টি প্রশ্ন · ৫ মিনিট</option>
+                    <option value="8">৮টি প্রশ্ন · ৮ মিনিট</option>
+                    <option value="10" selected>১০টি প্রশ্ন · ১০ মিনিট</option>
+                    <option value="12">১২টি প্রশ্ন · ১২ মিনিট</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:18px;">
+                <div class="form-label">পরীক্ষার মোড</div>
+                <div class="mode-cards">
+                  <button type="button" class="mode-card selected" data-exam-mode="timed">
+                    <strong>⏱ এক্সাম মোড (সময়বদ্ধ)</strong>
+                    <p class="muted" style="font-size:0.82rem;margin-top:4px;">কাউন্টডাউন টাইমার চলবে, জমা দেওয়ার পর পূর্ণাঙ্গ স্কোর ও ব্যাখ্যা দেখা যাবে।</p>
+                  </button>
+                  <button type="button" class="mode-card" data-exam-mode="practice">
+                    <strong>💡 প্র্যাকটিস মোড</strong>
+                    <p class="muted" style="font-size:0.82rem;margin-top:4px;">প্রতিটি প্রশ্নে উত্তর দেওয়ার সাথে সাথেই সঠিক উত্তর ও ব্যাখ্যা দেখুন।</p>
+                  </button>
+                </div>
+              </div>
+
+              <div style="margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <span class="muted" style="font-size:0.84rem;" id="questionPoolInfo">প্রশ্নব্যাংকে ১২টি যাচাইকৃত প্রশ্ন প্রস্তুত আছে</span>
+                <button type="button" class="btn btn-primary" id="startExamBtn">▶ পরীক্ষা শুরু করুন</button>
+              </div>
+            </div>
+
+            <!-- Right Column: Published Model Tests & Stats -->
+            <aside style="display:flex;flex-direction:column;gap:18px;">
+              <div class="panel panel-sm">
+                <h4 style="font-size:0.96rem;">প্রকাশিত মডেল টেস্টসমূহ</h4>
+                <p class="muted" style="font-size:0.8rem;margin-top:4px;">অ্যাডমিন প্যানেল থেকে প্রকাশিত (Published) পরীক্ষাসমূহ:</p>
+                <div id="publishedExamsList" style="display:flex;flex-direction:column;gap:10px;margin-top:14px;"></div>
+              </div>
+
+              <div class="panel panel-sm" style="background:var(--primary-50);border-color:#bae6fd;">
+                <h4 style="font-size:0.94rem;color:var(--primary-600);">📋 পরীক্ষার নিয়মাবলি</h4>
+                <ul class="muted" style="font-size:0.84rem;padding-left:18px;margin:8px 0 0;">
+                  <li>প্রতিটি সঠিক উত্তরের জন্য ১ নম্বর।</li>
+                  <li>সন্দেহজনক প্রশ্ন ‘ফ্ল্যাগ’ করে পরে আবার দেখতে পারবেন।</li>
+                  <li>সময় শেষ হলে উত্তর স্বয়ংক্রিয়ভাবে জমা হবে।</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Live Timed Exam Runner -->
+        <section id="examRunnerView" style="display:none;">
+          <div class="panel panel-sm" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <span class="pill" id="runnerModeBadge">এক্সাম মোড</span>
+              <strong id="runnerExamTitle" style="margin-left:10px;">MCQ মডেল টেস্ট</strong>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="exam-timer-pill" id="examTimerDisplay">⏱ ১০:০০</div>
+              <button type="button" class="btn btn-danger btn-xs" id="submitExamEarlyBtn">জমা দিন</button>
+            </div>
+          </div>
+
+          <div class="exam-runner-grid">
+            <div class="panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span class="pill pill-muted" id="runnerQuestionIndex">প্রশ্ন ১ / ১০</span>
+                <span class="muted" style="font-size:0.82rem;" id="runnerQuestionMeta">ICT · সংখ্যা পদ্ধতি</span>
+              </div>
+
+              <h2 id="runnerQuestionText" style="font-size:1.25rem;margin-bottom:18px;"></h2>
+              <div id="runnerOptionsList"></div>
+              <div id="practiceInstantFeedback" style="margin-top:12px;"></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="prevQBtn">← আগের প্রশ্ন</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="flagQBtn">🚩 ফ্ল্যাগ করুন</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="nextQBtn">পরের প্রশ্ন →</button>
+              </div>
+            </div>
+
+            <!-- Question Palette -->
+            <aside class="panel panel-sm">
+              <h4>প্রশ্ন নেভিগেটর</h4>
+              <p class="muted" style="font-size:0.8rem;margin-top:4px;">যেকোনো প্রশ্ন নম্বরে ক্লিক করে যেতে পারবেন।</p>
+              <div class="palette-grid" id="examPaletteGrid"></div>
+              <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:0.8rem;display:flex;flex-direction:column;gap:6px;" class="muted">
+                <span id="paletteAnsweredSummary">উত্তর দেওয়া হয়েছে: ০ / ১০</span>
+                <button type="button" class="btn btn-primary btn-sm" id="finishExamBtn" style="width:100%;margin-top:8px;">চূড়ান্ত জমা দিন ✓</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 3: Instant Results & Explanations -->
+        <section id="examResultView" style="display:none;">
+          <div class="mission-card">
+            <div class="mission-top">
+              <div>
+                <span class="pill pill-success">✓ মূল্যায়ন সম্পন্ন হয়েছে</span>
+                <h2 style="margin-top:10px;" id="resultHeadline">দারুণ চেষ্টা!</h2>
+                <p class="muted" style="margin-top:4px;" id="resultSubline">আপনার স্কোর পরীক্ষার ইতিহাসে সংরক্ষিত হয়েছে।</p>
+              </div>
+              <div class="progress-ring" style="width:98px;height:98px;">
+                <strong id="resultPctRing">৮০%</strong>
+                <span>স্কোর</span>
+              </div>
+            </div>
+            <div class="kpi-grid" style="margin:18px 0 0;">
+              <div class="kpi-card">
+                <div class="muted" style="font-size:0.82rem;">সঠিক উত্তর</div>
+                <div class="kpi-value" style="color:var(--success);" id="resCorrectCount">৮</div>
+              </div>
+              <div class="kpi-card">
+                <div class="muted" style="font-size:0.82rem;">ভুল / উত্তরহীন</div>
+                <div class="kpi-value" style="color:var(--danger);" id="resWrongCount">২</div>
+              </div>
+              <div class="kpi-card">
+                <div class="muted" style="font-size:0.82rem;">ব্যয়িত সময়</div>
+                <div class="kpi-value" id="resTimeUsed">০৩:৪০</div>
+              </div>
+            </div>
+            <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="retakeNewExamBtn">আরেকটি পরীক্ষা দিন</button>
+              <a href="discussion.html" class="btn btn-secondary btn-sm">💬 কঠিন প্রশ্ন গ্রুপে আলোচনা করুন</a>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom:14px;">বিস্তারিত উত্তর ও ব্যাখ্যা (Answer Review)</h3>
+          <div id="resultReviewList" style="display:flex;flex-direction:column;gap:14px;"></div>
+        </section>
+
+        <!-- VIEW 4: Exam History -->
+        <section id="examHistoryView" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>আমার সকল পরীক্ষার ইতিহাস</h3>
+              <button type="button" class="btn btn-primary btn-xs" id="historyStartNewBtn">+ নতুন পরীক্ষা</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>পরীক্ষার শিরোনাম</th>
+                    <th>বিষয়</th>
+                    <th>তারিখ</th>
+                    <th>স্কোর</th>
+                    <th>ব্যয়িত সময়</th>
+                  </tr>
+                </thead>
+                <tbody id="fullExamHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>

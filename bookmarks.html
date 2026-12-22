@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বুকমার্ক ও নোটস — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content">
+        <div class="panel-header" style="margin-bottom:22px;">
+          <div>
+            <span class="eyebrow">দ্রুত রিভিশন সংগ্রহ</span>
+            <h1 class="page-title" style="margin-top:4px;">সংরক্ষিত বুকমার্ক ও নোটস</h1>
+          </div>
+          <a href="subjects.html" class="btn btn-primary btn-sm">আরও পাঠ খুঁজুন</a>
+        </div>
+
+        <div id="bookmarksListContainer" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমার বিষয় ও অধ্যায় — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content">
+        <div class="panel-header" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow">Subject → Chapter → Topic</span>
+            <h1 class="page-title" style="margin-top:4px;">আমার বিষয় ও অধ্যায়সমূহ</h1>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="bookmarks.html" class="btn btn-secondary btn-sm">🔖 বুকমার্কসমূহ</a>
+            <a href="exam.html" class="btn btn-primary btn-sm">⏱ অধ্যায়ভিত্তিক MCQ দিন</a>
+          </div>
+        </div>
+
+        <!-- Subject Filter Tabs & Search -->
+        <div class="panel panel-sm" style="margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+          <div class="tabs" id="subjectTabs"></div>
+          <input type="search" id="topicSearchInput" class="input" style="max-width:290px;min-height:40px;" placeholder="অধ্যায় বা টপিক ফিল্টার করুন..." />
+        </div>
+
+        <!-- Chapters & Topics Output -->
+        <div id="subjectsExplorerContainer" style="display:flex;flex-direction:column;gap:20px;"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অ্যাডমিন কন্ট্রোল প্যানেল — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+  <!-- Role-based Standalone Admin Topbar (matches Prostuti Mentor/Admin Workspace) -->
+  <header class="admin-topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">প্রস্তুতি</span>
+          <span class="brand-sub">ADMIN WORKSPACE</span>
+        </span>
+      </a>
+      <span class="pill pill-purple">অ্যাডমিন প্যানেল</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="dashboard.html" class="btn btn-secondary btn-xs">শিক্ষার্থী অ্যাপে ফিরুন</a>
+      <button type="button" class="btn-icon" data-theme-toggle aria-label="থিম পরিবর্তন"></button>
+      <span class="avatar avatar-sm purple">অ্যা</span>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div class="panel-header" style="margin-bottom:10px;">
+      <div>
+        <span class="eyebrow">Admin Control · Phase 1 MVP</span>
+        <h1 class="page-title" style="margin-top:4px;">শিক্ষার্থী, কনটেন্ট, পরীক্ষা ও প্ল্যান ব্যবস্থাপনা</h1>
+      </div>
+      <div class="tabs" id="adminTabs">
+        <button type="button" class="tab-btn active" data-admin-tab="students">শিক্ষার্থী ব্যবস্থাপনা</button>
+        <button type="button" class="tab-btn" data-admin-tab="content">কনটেন্ট ও CSV ইমপোর্ট</button>
+        <button type="button" class="tab-btn" data-admin-tab="exams">এক্সাম কন্ট্রোল</button>
+        <button type="button" class="tab-btn" data-admin-tab="plans">ম্যানুয়াল প্ল্যান (bKash/Nagad)</button>
+      </div>
+    </div>
+
+    <!-- Admin Summary Stats -->
+    <section class="admin-stats-grid">
+      <div class="kpi-card">
+        <div class="muted" style="font-size:0.82rem;">নিবন্ধিত শিক্ষার্থী</div>
+        <div class="kpi-value" id="statTotalStudents">৫</div>
+        <div class="muted" style="font-size:0.76rem;margin-top:4px;">Active ও Suspended অ্যাকাউন্ট</div>
+      </div>
+      <div class="kpi-card">
+        <div class="muted" style="font-size:0.82rem;">মোট MCQ প্রশ্নব্যাংক</div>
+        <div class="kpi-value text-primary" id="statTotalQuestions">১২</div>
+        <div class="muted" style="font-size:0.76rem;margin-top:4px;">CSV দিয়ে নতুন প্রশ্ন যুক্ত করা যাবে</div>
+      </div>
+      <div class="kpi-card">
+        <div class="muted" style="font-size:0.82rem;">প্রকাশিত পরীক্ষা</div>
+        <div class="kpi-value" style="color:var(--success);" id="statPublishedExams">৩</div>
+        <div class="muted" style="font-size:0.76rem;margin-top:4px;">Publish / Unpublish কন্ট্রোল</div>
+      </div>
+      <div class="kpi-card">
+        <div class="muted" style="font-size:0.82rem;">পেন্ডিং প্ল্যান যাচাই</div>
+        <div class="kpi-value" style="color:var(--warning);" id="statPendingPlans">২</div>
+        <div class="muted" style="font-size:0.76rem;margin-top:4px;">bKash / Nagad TrxID কিউ</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: Student Management -->
+    <section id="adminTab-students" class="panel">
+      <div class="panel-header">
+        <div>
+          <h3>নিবন্ধিত শিক্ষার্থী তালিকা</h3>
+          <p class="muted" style="font-size:0.85rem;">শিক্ষার্থীদের অ্যাকাউন্ট স্ট্যাটাস (Active / Suspended) এবং প্ল্যান পরিবর্তন করুন।</p>
+        </div>
+        <input type="search" id="studentSearchInput" class="input" style="max-width:260px;min-height:40px;" placeholder="নাম বা ইমেইল খুঁজুন..." />
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>আইডি</th>
+              <th>নাম ও ইমেইল</th>
+              <th>শ্রেণি ও বোর্ড</th>
+              <th>প্ল্যান</th>
+              <th>স্ট্যাটাস</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="adminStudentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: Content & Validated CSV Question Bank Import -->
+    <section id="adminTab-content" style="display:none;">
+      <div class="exam-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>ভ্যালিডেটেড CSV / Excel প্রশ্নব্যাংক ইমপোর্ট</h3>
+              <p class="muted" style="font-size:0.84rem;">CSV ফাইল আপলোড বা পেস্ট করুন—ভ্যালিডেশন শেষে প্রশ্নগুলো সরাসরি MCQ এক্সাম ইঞ্জিনে যুক্ত হবে।</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-xs" id="loadSampleCsvBtn">নমুনা CSV লোড করুন</button>
+          </div>
+
+          <div class="csv-dropzone">
+            <input type="file" id="csvFileInput" accept=".csv,.txt" hidden />
+            <p style="font-weight:700;">📄 .CSV ফাইল নির্বাচন করুন অথবা নিচে পেস্ট করুন</p>
+            <p class="muted" style="font-size:0.8rem;margin:4px 0 12px;">প্রয়োজনীয় কলাম: <code>subject,chapter,topic,question,option_a,option_b,option_c,option_d,correct,explanation</code></p>
+            <button type="button" class="btn btn-secondary btn-xs" id="pickCsvFileBtn">CSV ফাইল আপলোড করুন</button>
+          </div>
+
+          <div class="form-group" style="margin-top:16px;">
+            <label class="form-label" for="csvRawTextarea">CSV ডেটা এডিটর / প্রিভিউ</label>
+            <textarea class="textarea" id="csvRawTextarea" style="font-family:monospace;font-size:0.82rem;min-height:140px;" placeholder="এখানে CSV কন্টেন্ট পেস্ট করুন বা 'নমুনা CSV লোড করুন' ক্লিক করুন..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="validateCsvBtn">১. CSV যাচাই (Validate) করুন</button>
+            <button type="button" class="btn btn-primary btn-sm" id="importCsvBtn" disabled>২. বৈধ প্রশ্নব্যাংকে ইমপোর্ট করুন</button>
+          </div>
+
+          <div id="csvValidationOutput" style="margin-top:18px;"></div>
+        </div>
+
+        <aside class="panel">
+          <h3>দ্রুত নতুন পাঠ (Lesson) যুক্ত করুন</h3>
+          <p class="muted" style="font-size:0.84rem;margin-top:4px;">Subject → Chapter → Topic কাঠামোয় নতুন টেক্সট/PDF পাঠ যোগ করুন।</p>
+          <form id="addLessonForm" style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+            <div class="form-group">
+              <label class="form-label" for="newLessonSubject">বিষয়</label>
+              <select class="select" id="newLessonSubject">
+                <option value="ict">ICT (তথ্য ও যোগাযোগ প্রযুক্তি)</option>
+                <option value="bangla">বাংলা ১ম ও ২য় পত্র</option>
+                <option value="english">ইংরেজি (English)</option>
+                <option value="physics">পদার্থবিজ্ঞান</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newLessonTitle">পাঠের শিরোনাম</label>
+              <input class="input" id="newLessonTitle" placeholder="যেমন: সি প্রোগ্রামিং — লুপ ও কন্ডিশন" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newLessonPdf">PDF ফাইলের নাম</label>
+              <input class="input" id="newLessonPdf" placeholder="HSC_ICT_C_Programming.pdf" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">পাঠ সংরক্ষণ করুন</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: Exam Control -->
+    <section id="adminTab-exams" class="panel" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h3>এক্সাম কন্ট্রোল (Publish / Unpublish)</h3>
+          <p class="muted" style="font-size:0.85rem;">প্রকাশিত পরীক্ষাগুলো তাৎক্ষণিকভাবে শিক্ষার্থী এক্সাম পেজে দৃশ্যমান হয়।</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="openNewExamModalBtn">+ নতুন পরীক্ষা তৈরি করুন</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>শিরোনাম</th>
+              <th>বিষয় ও অধ্যায় ট্যাগ</th>
+              <th>প্রশ্ন / সময়</th>
+              <th>অবস্থা</th>
+              <th>কন্ট্রোল</th>
+            </tr>
+          </thead>
+          <tbody id="adminExamsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: Manual Plan Access (bKash / Nagad Verification) -->
+    <section id="adminTab-plans" class="panel" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h3>ম্যানুয়াল প্ল্যান অ্যাক্টিভেশন ও রিনিউয়াল (bKash / Nagad)</h3>
+          <p class="muted" style="font-size:0.85rem;">Free, Standard ও Premium টিয়ারের bKash/Nagad TrxID যাচাই করে অনুমোদন দিন।</p>
+        </div>
+        <a href="pricing.html" class="btn btn-soft btn-xs">পাবলিক প্রাইসিং পেজ দেখুন</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>রিকোয়েস্ট</th>
+              <th>শিক্ষার্থী</th>
+              <th>প্ল্যান ও পরিমাণ</th>
+              <th>মাধ্যম ও TrxID</th>
+              <th>স্ট্যাটাস</th>
+              <th>যাচাই অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="adminPlansBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create New Exam Modal -->
+  <div class="modal-backdrop" id="newExamModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>নতুন MCQ পরীক্ষা তৈরি করুন</h3>
+        <button type="button" class="btn-icon" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      <form id="createAdminExamForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label class="form-label" for="exTitle">পরীক্ষার শিরোনাম</label>
+          <input class="input" id="exTitle" placeholder="যেমন: ICT অধ্যায় ৪ — HTML মডেল টেস্ট" required />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="exSubj">বিষয় ট্যাগ</label>
+            <select class="select" id="exSubj">
+              <option value="ICT">ICT</option>
+              <option value="বাংলা">বাংলা</option>
+              <option value="English">English</option>
+              <option value="Physics">Physics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="exChapter">অধ্যায় ট্যাগ</label>
+            <input class="input" id="exChapter" value="অধ্যায় ৪" required />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="exCount">প্রশ্ন সংখ্যা</label>
+            <input class="input" id="exCount" type="number" value="10" min="5" max="50" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="exDuration">সময় (মিনিট)</label>
+            <input class="input" id="exDuration" type="number" value="10" min="5" max="60" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">সংরক্ষণ ও প্রকাশ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

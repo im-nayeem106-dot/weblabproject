@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পাঠ রিডার — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+  <!-- Distraction-free Focus Topbar -->
+  <header class="focus-topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="subjects.html" class="btn btn-secondary btn-xs">← সব অধ্যায়</a>
+      <a href="dashboard.html" class="muted" style="font-size:0.88rem;font-weight:600;">ড্যাশবোর্ড</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="btn-icon" id="fontDecreaseBtn" title="ফন্ট ছোট করুন">A-</button>
+      <button type="button" class="btn-icon" id="fontIncreaseBtn" title="ফন্ট বড় করুন">A+</button>
+      <button type="button" class="btn btn-soft btn-xs" id="lessonBookmarkBtn">🔖 বুকমার্ক করুন</button>
+      <button type="button" class="btn-icon" data-theme-toggle aria-label="থিম পরিবর্তন"></button>
+    </div>
+  </header>
+
+  <main class="lesson-layout">
+    <!-- Left Sticky Chapter Outline -->
+    <aside class="panel panel-sm lesson-outline">
+      <div class="eyebrow" id="lessonSubjectTag">HSC ICT</div>
+      <h3 id="lessonChapterTitle" style="margin-top:6px;font-size:1.05rem;">অধ্যায়ের টপিকসমূহ</h3>
+      <div id="lessonOutlineList" style="margin-top:14px;"></div>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+        <a href="exam.html" class="btn btn-primary btn-sm" style="width:100%;">⏱ এই অধ্যায়ের MCQ দিন</a>
+        <a href="discussion.html" class="btn btn-soft btn-sm" style="width:100%;">💬 গ্রুপে আলোচনা করুন</a>
+      </div>
+    </aside>
+
+    <!-- Main Reading Area -->
+    <article class="panel" id="lessonArticle">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="pill" id="lessonDurationBadge">⏱ ১৫ মিনিট</span>
+          <span class="pill pill-success">📄 Text + PDF + One Shot</span>
+        </div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-lesson-view="text">বিস্তারিত পাঠ</button>
+          <button type="button" class="tab-btn" data-lesson-view="pdf">PDF নোট</button>
+          <button type="button" class="tab-btn" data-lesson-view="oneshot">ওয়ান শট সারসংক্ষেপ</button>
+        </div>
+      </div>
+
+      <h1 class="page-title" id="lessonTitle">পাঠ লোড হচ্ছে...</h1>
+      <p class="muted" id="lessonSummary" style="margin-top:8px;"></p>
+
+      <!-- Dynamic Content Modes -->
+      <div id="lessonTextPane" style="margin-top:22px;"></div>
+      <div id="lessonPdfPane" style="display:none;margin-top:22px;"></div>
+      <div id="lessonOneShotPane" style="display:none;margin-top:22px;"></div>
+
+      <!-- Inline Quick Check MCQ -->
+      <section style="margin-top:30px;padding-top:24px;border-top:1px solid var(--border);">
+        <span class="pill pill-purple">দ্রুত যাচাই (Quick Check)</span>
+        <h3 id="quickCheckQuestion" style="margin-top:10px;"></h3>
+        <div id="quickCheckOptions" style="margin-top:14px;"></div>
+        <div id="quickCheckFeedback" style="margin-top:10px;font-size:0.9rem;"></div>
+      </section>
+
+      <!-- Personal Study Notes -->
+      <section style="margin-top:28px;padding-top:22px;border-top:1px solid var(--border);">
+        <div class="panel-header" style="margin-bottom:10px;">
+          <h3>📝 আমার ব্যক্তিগত নোট</h3>
+          <button type="button" class="btn btn-soft btn-xs" id="saveLessonNoteBtn">নোট সংরক্ষণ করুন</button>
+        </div>
+        <textarea class="textarea" id="lessonPersonalNote" placeholder="এই টপিকের গুরুত্বপূর্ণ পয়েন্ট বা প্রশ্ন এখানে লিখে রাখুন..."></textarea>
+      </section>
+    </article>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>

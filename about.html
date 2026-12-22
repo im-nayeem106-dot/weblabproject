@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমাদের সম্পর্কে — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/public.css" />
+</head>
+<body>
+  <header class="public-header">
+    <div class="public-container public-header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">প্রস্তুতি</span>
+          <span class="brand-sub">শিখি। বুঝি। এগিয়ে যাই।</span>
+        </span>
+      </a>
+      <nav class="public-nav">
+        <a href="index.html">হোম</a>
+        <a href="about.html" class="active">আমাদের গল্প</a>
+        <a href="pricing.html">প্ল্যানসমূহ</a>
+        <a href="contact.html">যোগাযোগ</a>
+      </nav>
+      <div class="public-actions">
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="থিম পরিবর্তন"></button>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">ড্যাশবোর্ড</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-section">
+    <div class="public-container editorial-page">
+      <span class="eyebrow">বিশ্ববিদ্যালয় প্রজেক্ট · Phase 1 MVP</span>
+      <h1 class="section-title" style="margin-top:8px;">শিক্ষার্থীদের শেখা ও অনুশীলনের একটি নির্ভরযোগ্য জায়গা।</h1>
+      <p class="muted" style="margin-top:12px;">
+        বিভিন্ন PDF, নোট ও গ্রুপে পড়াশোনার উপকরণ ছড়িয়ে থাকার কারণে শিক্ষার্থীরা গোছানো অনুশীলন করতে পারে না। প্রস্তুতি (Prostuti) সেই সমস্যার সমাধান করতে বাংলা-ফ্রেন্ডলি পাঠ, সময়বদ্ধ MCQ পরীক্ষা, ৩–৪ জনের গ্রুপ ডিসকাশন এবং সহজ অ্যাডমিন কন্ট্রোল একত্রে নিয়ে এসেছে।
+      </p>
+
+      <div class="panel" style="margin-top:28px;">
+        <h3>প্রজেক্টের মূল আর্কিটেকচার (Technical Stack)</h3>
+        <div class="kpi-grid" style="margin-bottom:0;">
+          <div class="kpi-card">
+            <div class="pill">Frontend</div>
+            <h4 style="margin-top:10px;">HTML5, CSS3 &amp; Vanilla JS</h4>
+            <p class="muted" style="font-size:0.86rem;margin-top:4px;">মোবাইল-ফার্স্ট রেসপন্সিভ ইন্টারফেস, Django Templates-এর জন্য সম্পূর্ণ প্রস্তুত।</p>
+          </div>
+          <div class="kpi-card">
+            <div class="pill pill-purple">Backend Target</div>
+            <h4 style="margin-top:10px;">Python / Django MVT</h4>
+            <p class="muted" style="font-size:0.86rem;margin-top:4px;">সেশন ম্যানেজমেন্ট, সার্ভার-সাইড MCQ স্কোরিং ও রোল-বেসড অ্যাক্সেস।</p>
+          </div>
+          <div class="kpi-card">
+            <div class="pill pill-success">Database Target</div>
+            <h4 style="margin-top:10px;">MySQL Schema</h4>
+            <p class="muted" style="font-size:0.86rem;margin-top:4px;">users, subjects, chapters, questions, exams, results এবং study_groups টেবিল।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:22px;">
+        <h3>৫ সদস্যের ডেভেলপমেন্ট টিমের দায়িত্ব বিভাজন</h3>
+        <ul class="check-list" style="margin-bottom:0;">
+          <li><strong>সদস্য ০১ — UI/UX ও ল্যান্ডিং পেজ:</strong> রেসপন্সিভ পাবলিক ওয়েবসাইট, থিম ও নেভিগেশন।</li>
+          <li><strong>সদস্য ০২ — ফ্রন্টএন্ড ইন্টারঅ্যাক্টিভিটি:</strong> এক্সাম টাইমার, কুইজ UI, ড্যাশবোর্ড, বুকমার্ক ও গ্রুপ ডিসকাশন রুম।</li>
+          <li><strong>সদস্য ০৩ — ব্যাকএন্ড অথ ও কনটেন্ট:</strong> লগইন, অনবোর্ডিং এবং Subject → Chapter → Topic ভিউ।</li>
+          <li><strong>সদস্য ০৪ — ব্যাকএন্ড এক্সাম ইঞ্জিন:</strong> সময়বদ্ধ MCQ, সার্ভার-সাইড স্কোরিং, ব্যাখ্যা ও ইতিহাস।</li>
+          <li><strong>সদস্য ০৫ — ডাটাবেস ও অ্যাডমিন প্যানেল:</strong> MySQL স্কিমা, CSV প্রশ্ন ইমপোর্ট ও bKash/Nagad ম্যানুয়াল প্ল্যান অ্যাক্টিভেশন।</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="public-footer">
+    <div class="public-container footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+      <span>© ২০২৬ প্রস্তুতি (Prostuti)</span>
+      <a href="index.html" class="text-primary">← হোমে ফিরে যান</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

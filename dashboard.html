@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমার ড্যাশবোর্ড — প্রস্তুতি (Prostuti)</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content">
+        <div class="info-strip">
+          <span>ℹ️ প্রস্তুতি Phase 1 MVP · আপনার পাঠ, সময়বদ্ধ MCQ ও ৩–৪ জনের গ্রুপ স্টাডি সব এক জায়গায়।</span>
+          <a href="discussion.html" style="font-weight:700;text-decoration:underline;">গ্রুপ ডিসকাশনে যান →</a>
+        </div>
+
+        <div class="dashboard-greeting">
+          <div>
+            <h1 class="page-title" id="dashGreeting">চলুন, আরেকটু এগিয়ে যাই ☀</h1>
+            <p class="muted" id="dashSubGreeting" style="margin-top:4px;">আজকের ছোট পদক্ষেপেই বড় স্বপ্নের প্রস্তুতি।</p>
+          </div>
+          <div class="streak-pill" id="dashStreakPill">🔥 ৫ দিন পড়েছেন</div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Main Left Column -->
+          <div>
+            <!-- Today's Mission Card -->
+            <section class="mission-card">
+              <div class="mission-top">
+                <div>
+                  <span class="pill" style="background:var(--surface);">🎯 আপনার আজকের লক্ষ্য</span>
+                  <h2 style="margin-top:12px;font-size:1.55rem;">একটু পড়া। একটু অনুশীলন। অনেকটা আত্মবিশ্বাস।</h2>
+                  <p class="muted" style="margin-top:6px;font-size:0.92rem;">৪৫ মিনিটের ছোট্ট মিশন, শুধু আপনার জন্য।</p>
+                </div>
+                <div class="progress-ring">
+                  <strong id="missionPctText">২৫%</strong>
+                  <span>সম্পন্ন</span>
+                </div>
+              </div>
+
+              <div class="mission-bottom">
+                <div style="flex:1;min-width:200px;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;margin-bottom:6px;">
+                    <span>আজকের মিশন</span>
+                    <span id="missionCountText">১/৪টি সম্পন্ন</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="missionProgressFill" style="width:25%;"></div>
+                  </div>
+                </div>
+                <a href="lesson.html?topic=ict-binary" class="btn btn-primary btn-sm">▶ পড়া শুরু করুন</a>
+              </div>
+            </section>
+
+            <!-- Today's Study List -->
+            <section class="panel" style="margin-bottom:22px;">
+              <div class="panel-header">
+                <h3>আজকের পড়ার তালিকা</h3>
+                <a href="subjects.html" class="text-primary" style="font-size:0.88rem;font-weight:600;">সব অধ্যায় দেখুন →</a>
+              </div>
+              <div class="task-list" id="dashTaskList"></div>
+            </section>
+
+            <!-- Mini KPI Stats -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="muted" style="font-size:0.84rem;">সম্পন্ন পাঠ ও বুকমার্ক</div>
+                <div class="kpi-value" id="kpiBookmarks">২টি</div>
+                <div class="muted" style="font-size:0.78rem;margin-top:4px;">দ্রুত রিভিশনের জন্য সংরক্ষিত</div>
+              </div>
+              <div class="kpi-card">
+                <div class="muted" style="font-size:0.84rem;">মোট পরীক্ষা দিয়েছেন</div>
+                <div class="kpi-value" id="kpiExamCount">৩টি</div>
+                <div class="muted" style="font-size:0.78rem;margin-top:4px;">সময়বদ্ধ MCQ ও মডেল টেস্ট</div>
+              </div>
+              <div class="kpi-card">
+                <div class="muted" style="font-size:0.84rem;">গড় পরীক্ষার স্কোর</div>
+                <div class="kpi-value text-primary" id="kpiAvgScore">৮০%</div>
+                <div class="muted" style="font-size:0.78rem;margin-top:4px;">ধারাবাহিক উন্নতি হচ্ছে</div>
+              </div>
+            </div>
+
+            <!-- Subjects Progress -->
+            <section class="panel" style="margin-bottom:22px;">
+              <div class="panel-header">
+                <h3>আপনার বিষয়সমূহ</h3>
+                <a href="subjects.html" class="btn btn-soft btn-xs">বিষয় এক্সপ্লোরার</a>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;" id="dashSubjectsGrid"></div>
+            </section>
+
+            <!-- Recent Exam History -->
+            <section class="panel">
+              <div class="panel-header">
+                <h3>সাম্প্রতিক পরীক্ষার ফলাফল</h3>
+                <a href="exam.html" class="btn btn-primary btn-xs">নতুন পরীক্ষা দিন</a>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>পরীক্ষা</th>
+                      <th>তারিখ</th>
+                      <th>স্কোর</th>
+                      <th>সময়</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashExamHistoryBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Sidebar Widgets -->
+          <aside style="display:flex;flex-direction:column;gap:18px;">
+            <!-- Exam Countdown -->
+            <div class="panel panel-sm">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill">🗓 বোর্ড কাউন্টডাউন</span>
+                <span class="muted" style="font-size:0.78rem;" id="dashBoardTag">ঢাকা বোর্ড</span>
+              </div>
+              <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px;">
+                <span style="font-size:2.1rem;font-weight:800;color:var(--primary-600);">৯৮</span>
+                <span class="muted" style="font-weight:600;">দিন বাকি</span>
+              </div>
+              <p class="muted" style="font-size:0.82rem;margin-top:6px;">প্রতিদিন ১টি অধ্যায় ও ১টি MCQ মডেল টেস্ট দিলে সিলেবাস সময়েই শেষ হবে।</p>
+            </div>
+
+            <!-- Weekly Rhythm -->
+            <div class="panel panel-sm">
+              <h4 style="font-size:0.96rem;">এই সপ্তাহের পড়ার ছন্দ</h4>
+              <div class="rhythm-bars">
+                <div class="rhythm-col"><div class="rhythm-bar active" style="height:55%;"></div><span class="muted" style="font-size:0.72rem;">শনি</span></div>
+                <div class="rhythm-col"><div class="rhythm-bar active" style="height:75%;"></div><span class="muted" style="font-size:0.72rem;">রবি</span></div>
+                <div class="rhythm-col"><div class="rhythm-bar active" style="height:45%;"></div><span class="muted" style="font-size:0.72rem;">সোম</span></div>
+                <div class="rhythm-col"><div class="rhythm-bar active" style="height:88%;"></div><span class="muted" style="font-size:0.72rem;">মঙ্গল</span></div>
+                <div class="rhythm-col"><div class="rhythm-bar active" style="height:68%;"></div><span class="muted" style="font-size:0.72rem;">বুধ</span></div>
+                <div class="rhythm-col"><div class="rhythm-bar" style="height:30%;"></div><span class="muted" style="font-size:0.72rem;">বৃহ</span></div>
+                <div class="rhythm-col"><div class="rhythm-bar" style="height:22%;"></div><span class="muted" style="font-size:0.72rem;">শুক্র</span></div>
+              </div>
+            </div>
+
+            <!-- Group Study Quick Rooms -->
+            <div class="panel panel-sm">
+              <div class="panel-header" style="margin-bottom:12px;">
+                <h4 style="font-size:0.96rem;">সক্রিয় স্টাডি গ্রুপ (৩–৪ জন)</h4>
+                <a href="discussion.html" class="text-primary" style="font-size:0.8rem;font-weight:600;">সব রুম</a>
+              </div>
+              <div id="dashGroupRoomsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+              <a href="discussion.html" class="btn btn-soft btn-sm" style="width:100%;margin-top:12px;">গ্রুপ ডিসকাশনে যোগ দিন →</a>
+            </div>
+
+            <!-- Study Tip Card -->
+            <div class="panel panel-sm" style="background:var(--primary-50);border-color:#bae6fd;">
+              <h4 style="font-size:0.94rem;color:var(--primary-600);">💡 আজকের পড়াশোনার টিপস</h4>
+              <p class="muted" style="font-size:0.84rem;margin-top:6px;">একটি কঠিন টপিক পড়ার পর ৩–৪ জন বন্ধুর গ্রুপে নিজের ভাষায় বুঝিয়ে বললে তা দীর্ঘদিন মনে থাকে।</p>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Group Chat FAB -->
+  <a href="discussion.html" class="floating-fab" title="গ্রুপ ডিসকাশন খুলুন" aria-label="গ্রুপ ডিসকাশন">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>
