@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-exam-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
       if (activeExam && timerInterval) {
-        if (!confirm('চলমান পরীক্ষাটি বাতিল করতে চান?')) return;
+        if (!confirm(window.PROSTUTI_I18N ? window.PROSTUTI_I18N.t('চলমান পরীক্ষাটি বাতিল করতে চান?') : 'চলমান পরীক্ষাটি বাতিল করতে চান?')) return;
         clearInterval(timerInterval);
         activeExam = null;
       }
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('finishExamBtn').addEventListener('click', finishExam);
   document.getElementById('submitExamEarlyBtn').addEventListener('click', () => {
-    if (confirm('আপনি কি নিশ্চিত যে পরীক্ষাটি এখনই জমা দিতে চান?')) finishExam();
+    if (confirm(window.PROSTUTI_I18N ? window.PROSTUTI_I18N.t('আপনি কি নিশ্চিত যে পরীক্ষাটি এখনই জমা দিতে চান?') : 'আপনি কি নিশ্চিত যে পরীক্ষাটি এখনই জমা দিতে চান?')) finishExam();
   });
 
   function finishExam() {

@@ -577,7 +577,7 @@ window.PROSTUTI_DATA = {
       maxMembers: 4,
       inviteCode: 'PRO-SCI-402',
       members: [
-        { id: 'm1', name: 'নাঈম', role: 'গ্রুপ লিডার', avatar: 'না', color: '', online: true, isMe: true },
+        { id: 'm1', name: 'ব্রুস', role: 'গ্রুপ লিডার', avatar: 'ব্রু', color: '', online: true, isMe: true },
         { id: 'm2', name: 'তানভীর', role: 'HSC বিজ্ঞান', avatar: 'তা', color: 'purple', online: true },
         { id: 'm3', name: 'সাদিয়া', role: 'HSC বিজ্ঞান', avatar: 'সা', color: 'pink', online: true },
         { id: 'm4', name: 'রাফি', role: 'HSC বিজ্ঞান', avatar: 'রা', color: 'green', online: false }
@@ -616,7 +616,7 @@ window.PROSTUTI_DATA = {
         {
           id: 'msg-4',
           senderId: 'm1',
-          senderName: 'নাঈম',
+          senderName: 'ব্রুস',
           text: 'দারুণ! চলো সবাই এই ১টা বোর্ড MCQ এর উত্তর পোল করে যাচাই করি 👇',
           mcq: {
             question: 'হেক্সাডেসিমাল (1F)₁₆ এর দশমিক মান কত?',
@@ -636,7 +636,7 @@ window.PROSTUTI_DATA = {
       maxMembers: 4,
       inviteCode: 'PRO-ICT-309',
       members: [
-        { id: 'm1', name: 'নাঈম', role: 'অ্যাডমিন', avatar: 'না', color: '', online: true, isMe: true },
+        { id: 'm1', name: 'ব্রুস', role: 'অ্যাডমিন', avatar: 'ব্রু', color: '', online: true, isMe: true },
         { id: 'm5', name: 'মাহিন', role: 'HSC ঢাকা বোর্ড', avatar: 'মা', color: 'orange', online: true },
         { id: 'm6', name: 'নুসরাত', role: 'HSC ঢাকা বোর্ড', avatar: 'নু', color: 'pink', online: true }
       ],
@@ -667,7 +667,7 @@ window.PROSTUTI_DATA = {
       maxMembers: 4,
       inviteCode: 'PRO-BEN-815',
       members: [
-        { id: 'm1', name: 'নাঈম', role: 'সদস্য', avatar: 'না', color: '', online: true, isMe: true },
+        { id: 'm1', name: 'ব্রুস', role: 'সদস্য', avatar: 'ব্রু', color: '', online: true, isMe: true },
         { id: 'm7', name: 'আরিফ', role: 'HSC মানবিক', avatar: 'আ', color: 'green', online: true },
         { id: 'm8', name: 'তাসনিম', role: 'HSC বিজ্ঞান', avatar: 'ত', color: 'purple', online: false },
         { id: 'm9', name: 'জয়', role: 'HSC ব্যবসায়', avatar: 'জ', color: 'orange', online: true }
@@ -686,7 +686,7 @@ window.PROSTUTI_DATA = {
   ],
 
   adminStudents: [
-    { id: 'STU-1001', name: 'নাঈম হাসান', email: 'naeem@student.edu.bd', classLevel: 'HSC', board: 'ঢাকা · বিজ্ঞান', plan: 'Premium', status: 'Active' },
+    { id: 'STU-1001', name: 'ব্রুস ওয়েন', email: 'bruce@student.edu.bd', classLevel: 'HSC', board: 'ঢাকা · বিজ্ঞান', plan: 'Premium', status: 'Active' },
     { id: 'STU-1002', name: 'সাদিয়া আফরিন', email: 'sadia@student.edu.bd', classLevel: 'HSC', board: 'ঢাকা · বিজ্ঞান', plan: 'Standard', status: 'Active' },
     { id: 'STU-1003', name: 'তানভীর আহমেদ', email: 'tanvir@student.edu.bd', classLevel: 'SSC', board: 'রাজশাহী · বিজ্ঞান', plan: 'Free', status: 'Active' },
     { id: 'STU-1004', name: 'নুসরাত জাহান', email: 'nusrat@student.edu.bd', classLevel: 'HSC', board: 'চট্টগ্রাম · মানবিক', plan: 'Standard', status: 'Active' },
@@ -703,7 +703,7 @@ window.PROSTUTI_DATA = {
   planRequests: [
     { id: 'REQ-501', studentName: 'সাদিয়া আফরিন', email: 'sadia@student.edu.bd', plan: 'Premium (বার্ষিক)', method: 'bKash', phone: '01712-445566', trxId: 'BKS9X72KL1', amount: '৳১,৯৯০', status: 'Pending', date: '২২ ডিসেম্বর ২০২৬' },
     { id: 'REQ-502', studentName: 'তানভীর আহমেদ', email: 'tanvir@student.edu.bd', plan: 'Standard (মাসিক)', method: 'Nagad', phone: '01819-778899', trxId: 'NGD4482PQR', amount: '৳১৯৯', status: 'Pending', date: '২২ ডিসেম্বর ২০২৬' },
-    { id: 'REQ-503', studentName: 'নাঈম হাসান', email: 'naeem@student.edu.bd', plan: 'Premium (মাসিক)', method: 'bKash', phone: '01911-334455', trxId: 'BKS3M91ABC', amount: '৳২৯৯', status: 'Verified', date: '১৮ ডিসেম্বর ২০২৬' }
+    { id: 'REQ-503', studentName: 'ব্রুস ওয়েন', email: 'bruce@student.edu.bd', plan: 'Premium (মাসিক)', method: 'bKash', phone: '01911-334455', trxId: 'BKS3M91ABC', amount: '৳২৯৯', status: 'Verified', date: '১৮ ডিসেম্বর ২০২৬' }
   ],
 
   sampleCsv: `subject,chapter,topic,question,option_a,option_b,option_c,option_d,correct,explanation

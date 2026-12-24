@@ -8,8 +8,8 @@
   const defaultState = {
     theme: 'light',
     user: {
-      name: 'নাঈম হাসান',
-      email: 'naeem@student.edu.bd',
+      name: 'ব্রুস ওয়েন',
+      email: 'bruce@student.edu.bd',
       classLevel: 'HSC',
       board: 'ঢাকা বোর্ড',
       group: 'বিজ্ঞান',
@@ -84,6 +84,10 @@
     document.documentElement.classList.toggle('dark', state.theme === 'dark');
     saveState(state);
     updateThemeButtons();
+    if (window.PROSTUTI_I18N) {
+      window.PROSTUTI_I18N.injectToggles();
+      window.PROSTUTI_I18N.apply();
+    }
   }
 
   function updateThemeButtons() {
@@ -109,7 +113,9 @@
     }
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    toast.textContent = message;
+    toast.textContent = (window.PROSTUTI_I18N && typeof window.PROSTUTI_I18N.t === 'function')
+      ? window.PROSTUTI_I18N.t(message)
+      : message;
     container.appendChild(toast);
     setTimeout(() => {
       toast.style.opacity = '0';
@@ -280,6 +286,10 @@
     }
 
     updateThemeButtons();
+    if (window.PROSTUTI_I18N) {
+      window.PROSTUTI_I18N.injectToggles();
+      window.PROSTUTI_I18N.apply();
+    }
   }
 
   // Global bindings on DOMContentLoaded
@@ -298,6 +308,10 @@
     }
 
     updateThemeButtons();
+    if (window.PROSTUTI_I18N) {
+      window.PROSTUTI_I18N.injectToggles();
+      window.PROSTUTI_I18N.apply();
+    }
   });
 
   window.PROSTUTI = {

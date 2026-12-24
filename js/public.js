@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ‘অপরিচিতা’ গল্পে অনুপমের মামা কী নিয়ে বিয়ের আসরে বসেন?
         </div>
         <div class="preview-bubble me">
-          <div style="font-size:0.78rem;font-weight:700;color:var(--primary-600);margin-bottom:3px;">নাঈম · MCQ পোল শেয়ার করেছে</div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--primary-600);margin-bottom:3px;">ব্রুস · MCQ পোল শেয়ার করেছে</div>
           স্যাকরা (গহনা যাচাইকারী) নিয়ে! চলো আমরা ৪ জন মিলে ১০ নম্বরের মডেল টেস্টটা একসাথে দিই।
         </div>
         <div class="preview-bubble other">
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let step = 1;
     const totalSteps = 4;
     const draft = {
-      name: P.state.user.name || 'নাঈম হাসান',
+      name: P.state.user.name || 'ব্রুস ওয়েন',
       classLevel: P.state.user.classLevel || 'HSC',
       board: P.state.user.board || 'ঢাকা বোর্ড',
       group: P.state.user.group || 'বিজ্ঞান'
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="muted" style="margin-top:6px;">আপনার ড্যাশবোর্ড এবং গ্রুপ ডিসকাশনে এই নামটি দেখা যাবে।</p>
           <div class="form-group" style="margin-top:20px;">
             <label class="form-label" for="obNameInput">শিক্ষার্থীর পূর্ণ নাম</label>
-            <input class="input" id="obNameInput" value="${draft.name}" placeholder="যেমন: নাঈম হাসান" />
+            <input class="input" id="obNameInput" value="${draft.name}" placeholder="যেমন: ব্রুস ওয়েন" />
           </div>
         `;
       } else if (step === 2) {

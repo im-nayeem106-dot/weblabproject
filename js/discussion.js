@@ -510,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .filter(Boolean)
       .slice(0, maxMembers - 1);
 
-    const meName = (P.state.user.name || 'নাঈম').split(' ')[0];
+    const meName = (P.state.user.name || 'ব্রুস').split(' ')[0];
     const members = [
       { id: 'me-' + Date.now(), name: meName, role: 'গ্রুপ ক্রিয়েটর', avatar: meName.slice(0, 1), color: '', online: true, isMe: true },
       ...friendsRaw.map((f, i) => ({
